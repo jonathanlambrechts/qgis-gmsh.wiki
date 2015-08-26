@@ -9,13 +9,13 @@ The first step is to obtain the coastlines. They are extracted from the [GSHHG](
 (Click on the picture to start the youtube video.)
 
 ### 2. Shelf break ###
-The continental shelf break contitutes the eastern boundary of the domain. The bathymetry is extracted from the [ETOPO1](https://www.ngdc.noaa.gov/mgg/global/global.html) database. The netcdf file used in this tutorial can be downloaded from this [direct link](https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO1/data/ice_surface/grid_registered/netcdf/ETOPO1_Ice_g_gmt4.grd.gz). The shelf break, chosen as the 200m isobath, is obtained with QGIS.
+The continental shelf break constitutes the eastern boundary of the domain. The bathymetry is extracted from the [ETOPO1](https://www.ngdc.noaa.gov/mgg/global/global.html) database. The netcdf file used in this tutorial can be downloaded from this [direct link](https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO1/data/ice_surface/grid_registered/netcdf/ETOPO1_Ice_g_gmt4.grd.gz). The shelf break, chosen as the 200m isobath, is obtained with QGIS.
 
 [![Coastlines screencast](http://img.youtube.com/vi/AMK4SkkNlJQ/maxresdefault.jpg)](http://youtube.com/embed/AMK4SkkNlJQ)
 (Click on the picture to start the youtube video.)
 
 ### 3. External Boundary ###
-We close the domain on the nothern and southern boundary. The plugin will detect duplicated points if they have the exact same position. To ensure this, the QGIS snapping options are enabled. Different physical tags (in this case north, south, coast, shelf, and islands) can be assigned to the different lines by adding a properties `physical` to those features. Those tags will be transfered to the final mesh and can be used to define the boundary conditions.
+We close the domain on the northern and southern boundary. The plugin will detect duplicated points if they have the exact same position. To ensure this, the QGIS snapping options are enabled. Different physical tags (in this case north, south, coast, shelf, and islands) can be assigned to the different lines by adding a properties `physical` to those features. Those tags will be transfered to the final mesh and can be used to define the boundary conditions.
 
 [![External boundary screencast](http://img.youtube.com/vi/pDYHYZO-aNE/maxresdefault.jpg)](http://youtube.com/embed/pDYHYZO-aNE)
 (Click on the picture to start the youtube video.)
@@ -25,12 +25,12 @@ Now we define a raster layer to specify the mesh size. In this case, we chose el
 
     300 * sqrt(("bathymetry@1" > -1) * 1  + ("bathymetry@1" <= -1) *  (-"bathymetry@1")).
 
-The mesh projection (in this case UTM zone 55 south) is determined by the projection of the mesh size layer. The unit is the unit of the projected space (in this case meters).
+The mesh projection (in this case UTM zone 55 south) is determined by the projection of the mesh size layer. The unit of the element sizes is the unit of the projected space (in this case meters).
 
-Finaly, the qgis-gmsh plugin is used to:
+Finally, the qgis-gmsh plugin is used to:
 - generate the geometry (`.geo`) input file for GMSH,
 - call GMSH to generate the mesh,
-- convert the resulting mesh to shapefiles and load it into QGIS.
+- convert the resulting mesh to shape files and load it into QGIS.
 
 [![External boundary screencast](http://img.youtube.com/vi/_ufIPIBLiMU/maxresdefault.jpg)](http://youtube.com/embed/_ufIPIBLiMU)
 (Click on the picture to start the youtube video.)
