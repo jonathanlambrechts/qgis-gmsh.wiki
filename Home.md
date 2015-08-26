@@ -14,7 +14,23 @@ The continental shelf break contitutes the eastern boundary of the domain. The b
 (Click on the picture to start the youtube video.)
 
 ### 3. External Boundary ###
-We close the the domain on the nothern and southern boundary and we add physical tags that will transfered to the final mesh and can be used to define the boundary conditions.
+We close the the domain on the nothern and southern boundary and we add physical tags that will be transfered to the final mesh and can be used to define the boundary conditions.
 
 [![External boundary screencast](http://img.youtube.com/vi/pDYHYZO-aNE/maxresdefault.jpg)](http://youtube.com/embed/pDYHYZO-aNE)
 (Click on the picture to start the youtube video.)
+
+### 4. Mesh ###
+Now we define a raster layer to specify the mesh size. In this case, we choose element sizes proportional to the square root of the bathymetry `l = 300 * sqrt(max(-h, 1))`, which in the QGIS raster calculator language reads:
+
+    300 * sqrt(("bathymetry@1" > -1) * 1  + ("bathymetry@1" <= -1) *  (-"bathymetry@1")).
+
+The mesh projection (in this case UTM zone 55 south) is determined by the projection of the mesh size layer. The unit is the unit of the projected space (in this case meters).
+
+Finaly, the qgis-gmsh plugin is used to:
+* generate the geometry (`.geo`) input file for GMSH,
+* call GMSH to generate the mesh,
+* convert the resulting mesh to shapefiles and load it into QGIS.
+
+[![External boundary screencast](http://img.youtube.com/vi/_ufIPIBLiMU/maxresdefault.jpg)](http://youtube.com/embed/_ufIPIBLiMU)
+(Click on the picture to start the youtube video.)
+
