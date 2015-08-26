@@ -8,3 +8,13 @@ The first step is to obtain the coastlines. They are extracted from the [GSHHG](
 (Click on the picture to start the youtube video.)
 
 ### 2. Shelf break ###
+The continental shelf break contitutes the eastern boundary of the domain. The bathymetry is extracted from the [ETOPO1](https://www.ngdc.noaa.gov/mgg/global/global.html) database. The netcdf file used in this tutorial can be downloaded from this [direct link](https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO1/data/ice_surface/grid_registered/netcdf/ETOPO1_Ice_g_gmt4.grd.gz). The shelf break, chosen as the 200m isobath, is obtain with QGIS.
+
+[![Coastlines screencast](http://img.youtube.com/vi/AMK4SkkNlJQ/maxresdefault.jpg)](http://youtube.com/embed/AMK4SkkNlJQ)
+(Click on the picture to start the youtube video.)
+
+### 3. External Boundary ###
+We close the the domain on the nothern and southern boundary and we add physical tags that will transfered to the final mesh and can be used to define the boundary conditions.
+
+[![External boundary screencast](http://img.youtube.com/vi/pDYHYZO-aNE/maxresdefault.jpg)](http://youtube.com/embed/pDYHYZO-aNE)
+(Click on the picture to start the youtube video.)
